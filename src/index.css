@@ -73,3 +73,94 @@ html {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(249, 115, 22, 0.6);
 }
+
+.profile-image-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-image-container::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f97316, #ea580c, #f97316, #ea580c);
+  background-size: 400% 400%;
+  animation: gradientRotate 3s ease-in-out infinite;
+  z-index: -1;
+}
+
+.profile-image-container::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #f97316, #ea580c, #f97316);
+  animation: borderSpin 2s linear infinite;
+  z-index: -1;
+}
+
+@keyframes gradientRotate {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes borderSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Ultra Professional Profile Animations */
+.bg-gradient-conic {
+  background: conic-gradient(from 0deg, #fb923c, #f97316, #ea580c, #c2410c, #fb923c);
+}
+
+@keyframes professionalGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(249, 115, 22, 0.3),
+      0 0 40px rgba(249, 115, 22, 0.2),
+      0 0 60px rgba(249, 115, 22, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(249, 115, 22, 0.5),
+      0 0 60px rgba(249, 115, 22, 0.3),
+      0 0 90px rgba(249, 115, 22, 0.2);
+  }
+}
+
+@keyframes floatingParticles {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(90deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+  75% { transform: translateY(-10px) rotate(270deg); }
+}
+
+.animate-professional-glow {
+  animation: professionalGlow 3s ease-in-out infinite;
+}
+
+.animate-floating {
+  animation: floatingParticles 4s ease-in-out infinite;
+}
+
+/* Enhanced Glass Effect */
+.ultra-glass {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Professional Hover Effects */
+.professional-hover {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.professional-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  filter: brightness(1.1) contrast(1.1);
+}

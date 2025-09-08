@@ -20,6 +20,38 @@ const Hero = () => {
       <div className="absolute bottom-20 right-10 w-72 h-72 bg-primary-600 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse delay-1000"></div>
 
       <div className="relative py-40  z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Ultra Professional Profile Image */}
+        <div data-aos="fade-down" data-aos-delay="100" className="mb-12">
+          <div className="relative group">
+            {/* Outer Glow Ring */}
+            <div className="absolute inset-0 w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 lg:w-60 lg:h-60 rounded-full bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 blur-md opacity-75 group-hover:opacity-100 transition-opacity duration-500 animate-pulse mx-auto"></div>
+            
+            {/* Rotating Border */}
+            <div className="absolute inset-0 w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 lg:w-60 lg:h-60 rounded-full bg-gradient-conic from-orange-400 via-orange-500 via-orange-600 to-orange-400 animate-spin mx-auto" style={{animationDuration: '4s'}}></div>
+            
+            {/* Inner Container */}
+            <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 mx-auto bg-slate-900 rounded-full p-1 group-hover:scale-105 transition-all duration-500">
+              {/* Glass Effect Border */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/20 to-transparent border border-white/10 backdrop-blur-sm"></div>
+              
+              {/* Image */}
+              <img 
+                src="/WhatsApp Image 2025-09-08 at 08.19.29_cf2995f3.jpg" 
+                alt="Ahsan Bashir - Professional Developer" 
+                className="w-full h-full object-cover rounded-full relative z-10 group-hover:brightness-110 transition-all duration-500 shadow-2xl"
+              />
+              
+              {/* Shine Effect */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse"></div>
+            </div>
+            
+            {/* Floating Particles */}
+            <div className="absolute top-0 left-1/4 w-2 h-2 bg-orange-400 rounded-full animate-bounce" style={{animationDelay: '0s', animationDuration: '2s'}}></div>
+            <div className="absolute top-1/4 right-0 w-1 h-1 bg-orange-500 rounded-full animate-bounce" style={{animationDelay: '0.5s', animationDuration: '2.5s'}}></div>
+            <div className="absolute bottom-1/4 left-0 w-1.5 h-1.5 bg-orange-300 rounded-full animate-bounce" style={{animationDelay: '1s', animationDuration: '3s'}}></div>
+          </div>
+        </div>
+
         <div data-aos="fade-up" data-aos-delay="200">
           <h1 className="text-5xl md:text-7xl font-heading font-black mb-6 text-shadow">
             Hi, I'm <span className="gradient-text">Ahsan Bashir</span>
