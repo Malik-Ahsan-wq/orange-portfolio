@@ -27,8 +27,11 @@ const Navbar = () => {
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <Link to="/" className="text-2xl font-heading font-black gradient-text tracking-tight">
-            Ahsan Bashir
+          <Link to="/" className="flex items-center space-x-3 text-2xl font-heading font-black gradient-text tracking-tight">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center shadow-lg">
+              <span className="text-white font-bold text-sm">AB</span>
+            </div>
+            <span>Ahsan Bashir</span>
           </Link>
 
           {/* Desktop Menu */}
