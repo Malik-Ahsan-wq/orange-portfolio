@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
+import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt, FaPhone, FaSpinner } from 'react-icons/fa';
 import AOS from 'aos';
-import Swal from 'sweetalert2';
+import { toast } from 'react-toastify';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -9,6 +9,8 @@ const Contact = () => {
     email: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState({});
 
   useEffect(() => {
     AOS.init({
@@ -19,27 +21,86 @@ const Contact = () => {
   }, []);
 
   const handleChange = (e) => {
+    const { name, value } = e.target;
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [name]: value
     });
+    
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors({
+        ...errors,
+        [name]: ''
+      });
+    }
   };
 
-  const handleSubmit = (e) => {
+  const validateForm = () => {
+    const newErrors = {};
+    
+    if (formData.name.trim().length < 2 || formData.name.trim().length > 100) {
+      newErrors.name = 'Name must be between 2 and 100 characters';
+    }
+    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      newErrors.email = 'Please provide a valid email';
+    }
+    
+    if (formData.message.trim().length < 10 || formData.message.trim().length > 1000) {
+      newErrors.message = 'Message must be between 10 and 1000 characters';
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Success alert
-    Swal.fire({
-      icon: 'success',
-      title: 'Thank You!',
-      text: 'Your message has been received. I will get back to you soon!',
-      confirmButtonColor: '#f97316',
-      background: '#1e293b',
-      color: '#f8fafc'
-    });
+    if (!validateForm()) {
+      return;
+    }
     
-    // Clear form
-    setFormData({ name: '', email: '', message: '' });
+    setIsSubmitting(true);
+
+    try {
+      // Send email using simple fetch to backend
+      const response = await fetch('http://localhost:5000/api/contact/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message
+        })
+      });
+      
+      const result = await response.json();
+
+      if (result.success) {
+        toast.success('Message sent successfully! Check your Gmail inbox.');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        if (result.errors) {
+          const backendErrors = {};
+          result.errors.forEach(error => {
+            backendErrors[error.path] = error.msg;
+          });
+          setErrors(backendErrors);
+          toast.error('Please fix the validation errors');
+        } else {
+          throw new Error(result.message || 'Failed to send email');
+        }
+      }
+    } catch (error) {
+      toast.error('Failed to send message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactInfo = [
@@ -130,9 +191,12 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary-500 transition-colors duration-300"
+                    className={`w-full px-4 py-3 bg-dark-800 border rounded-lg text-white focus:outline-none transition-colors duration-300 ${
+                      errors.name ? 'border-red-500 focus:border-red-500' : 'border-gray-600 focus:border-primary-500'
+                    }`}
                     placeholder="Enter your name"
                   />
+                  {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
                 </div>
 
                 <div>
@@ -146,9 +210,12 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary-500 transition-colors duration-300"
+                    className={`w-full px-4 py-3 bg-dark-800 border rounded-lg text-white focus:outline-none transition-colors duration-300 ${
+                      errors.email ? 'border-red-500 focus:border-red-500' : 'border-gray-600 focus:border-primary-500'
+                    }`}
                     placeholder="Enter your email"
                   />
+                  {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
                 </div>
 
                 <div>
@@ -162,17 +229,31 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows="6"
-                    className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary-500 transition-colors duration-300 resize-none"
-                    placeholder="Tell me about your project..."
+                    className={`w-full px-4 py-3 bg-dark-800 border rounded-lg text-white focus:outline-none transition-colors duration-300 resize-none ${
+                      errors.message ? 'border-red-500 focus:border-red-500' : 'border-gray-600 focus:border-primary-500'
+                    }`}
+                    placeholder="Tell me about your project... (minimum 10 characters)"
                   ></textarea>
+                  {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message}</p>}
+                  <p className="text-gray-500 text-sm mt-1">{formData.message.length}/1000 characters</p>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-gradient-orange text-white py-4 rounded-lg font-semibold text-lg hover-glow transition-all duration-300 flex items-center justify-center gap-3"
+                  disabled={isSubmitting}
+                  className="w-full bg-gradient-orange text-white py-4 rounded-lg font-semibold text-lg hover-glow transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <FaEnvelope />
-                  Send Message
+                  {isSubmitting ? (
+                    <>
+                      <FaSpinner className="animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <FaEnvelope />
+                      Send Message
+                    </>
+                  )}
                 </button>
               </form>
             </div>
