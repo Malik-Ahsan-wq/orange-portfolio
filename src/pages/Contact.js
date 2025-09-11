@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt, FaPhone, FaSpinner } from 'react-icons/fa';
+import { FaEnvelope, FaGithub, FaLinkedin, FaSpinner } from 'react-icons/fa';
 import AOS from 'aos';
 import { toast } from 'react-toastify';
 
@@ -27,7 +27,6 @@ const Contact = () => {
       [name]: value
     });
     
-    // Clear error when user starts typing
     if (errors[name]) {
       setErrors({
         ...errors,
@@ -66,41 +65,41 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      // Send email using simple fetch to backend
-      const response = await fetch('http://localhost:5000/api/contact/submit', {
+      const formDataObj = new FormData();
+      formDataObj.append('access_key', '8c5f7e2a-4b3d-4c8e-9f1a-2d6b8e4c7a9f');
+      formDataObj.append('name', formData.name.trim());
+      formDataObj.append('email', formData.email.trim());
+      formDataObj.append('message', formData.message.trim());
+      formDataObj.append('subject', `Portfolio Contact from ${formData.name}`);
+      
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message
-        })
+        body: formDataObj
       });
       
       const result = await response.json();
-
+      
       if (result.success) {
-        toast.success('Message sent successfully! Check your Gmail inbox.');
+        toast.success('Message sent successfully!');
         setFormData({ name: '', email: '', message: '' });
+        setErrors({});
       } else {
-        if (result.errors) {
-          const backendErrors = {};
-          result.errors.forEach(error => {
-            backendErrors[error.path] = error.msg;
-          });
-          setErrors(backendErrors);
-          toast.error('Please fix the validation errors');
-        } else {
-          throw new Error(result.message || 'Failed to send email');
-        }
+        throw new Error('Failed to send message');
       }
     } catch (error) {
-      toast.error('Failed to send message. Please try again.');
+      console.error('Form submission error:', error);
+      sendDirectEmail();
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const sendDirectEmail = () => {
+    const subject = encodeURIComponent(`Portfolio Contact from ${formData.name || 'Visitor'}`);
+    const body = encodeURIComponent(`Name: ${formData.name || 'Not provided'}\nEmail: ${formData.email || 'Not provided'}\n\nMessage:\n${formData.message || 'No message'}`);
+    const mailtoUrl = `mailto:ahsanmalikking57@gmail.com?subject=${subject}&body=${body}`;
+    window.open(mailtoUrl, '_blank');
+    toast.success('Opening email client...');
   };
 
   const contactInfo = [
@@ -179,7 +178,14 @@ const Contact = () => {
               <h2 className="text-3xl font-bold mb-8 text-white">
                 Send Message
               </h2>
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form 
+                onSubmit={handleSubmit} 
+                action="https://api.web3forms.com/submit" 
+                method="POST"
+                className="space-y-6"
+              >
+                <input type="hidden" name="access_key" value="8c5f7e2a-4b3d-4c8e-9f1a-2d6b8e4c7a9f" />
+                <input type="hidden" name="subject" value="Portfolio Contact Form" />
                 <div>
                   <label htmlFor="name" className="block text-gray-300 font-medium mb-2">
                     Your Name
@@ -238,23 +244,34 @@ const Contact = () => {
                   <p className="text-gray-500 text-sm mt-1">{formData.message.length}/1000 characters</p>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-gradient-orange text-white py-4 rounded-lg font-semibold text-lg hover-glow transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <FaSpinner className="animate-spin" />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <FaEnvelope />
-                      Send Message
-                    </>
-                  )}
-                </button>
+                <div className="space-y-3">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full bg-gradient-orange text-white py-4 rounded-lg font-semibold text-lg hover-glow transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <FaSpinner className="animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <FaEnvelope />
+                        Send Message
+                      </>
+                    )}
+                  </button>
+                  
+                  <button
+                    type="button"
+                    onClick={sendDirectEmail}
+                    className="w-full bg-gray-600 hover:bg-gray-500 text-white py-3 rounded-lg font-medium transition-all duration-300 flex items-center justify-center gap-2"
+                  >
+                    <FaEnvelope />
+                    Send via Email App
+                  </button>
+                </div>
               </form>
             </div>
           </div>
