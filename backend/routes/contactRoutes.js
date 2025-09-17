@@ -1,6 +1,7 @@
 const express = require('express');
 const { body } = require('express-validator');
-const { submitContact, getContacts, updateContactStatus } = require('../controllers/contactController');
+const { submitContact, getContacts, updateContactStatus, deleteContact, getDashboardStats } = require('../controllers/contactController');
+const auth = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -22,7 +23,9 @@ const contactValidation = [
 
 // Routes
 router.post('/submit', contactValidation, submitContact);
-router.get('/', getContacts);
-router.patch('/:id/status', updateContactStatus);
+router.get('/', auth, getContacts);
+router.get('/stats', auth, getDashboardStats);
+router.patch('/:id/status', auth, updateContactStatus);
+router.delete('/:id', auth, deleteContact);
 
 module.exports = router;

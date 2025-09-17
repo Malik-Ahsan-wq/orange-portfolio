@@ -21,6 +21,11 @@ const Navbar = () => {
     { name: 'Contact', path: '/contact' }
   ];
 
+  const isAdminRoute = location.pathname.startsWith('/admin');
+  if (isAdminRoute) {
+    return null; // Don't show navbar on admin pages
+  }
+
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${
       scrolled ? 'bg-dark-900/90 backdrop-blur-lg  border-primary-500/20 py-4' : 'bg-transparent py-6'

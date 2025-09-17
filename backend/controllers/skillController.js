@@ -39,3 +39,29 @@ exports.createSkill = async (req, res) => {
     });
   }
 };
+
+// Update skill
+exports.updateSkill = async (req, res) => {
+  try {
+    const skill = await Skill.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!skill) {
+      return res.status(404).json({ success: false, message: 'Skill not found' });
+    }
+    res.json({ success: true, data: skill });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// Delete skill
+exports.deleteSkill = async (req, res) => {
+  try {
+    const skill = await Skill.findByIdAndDelete(req.params.id);
+    if (!skill) {
+      return res.status(404).json({ success: false, message: 'Skill not found' });
+    }
+    res.json({ success: true, message: 'Skill deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};

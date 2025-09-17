@@ -111,6 +111,41 @@ exports.getContacts = async (req, res) => {
   }
 };
 
+// Delete contact
+exports.deleteContact = async (req, res) => {
+  try {
+    const contact = await Contact.findByIdAndDelete(req.params.id);
+    if (!contact) {
+      return res.status(404).json({ success: false, message: 'Contact not found' });
+    }
+    res.json({ success: true, message: 'Contact deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// Get dashboard stats
+exports.getDashboardStats = async (req, res) => {
+  try {
+    const totalContacts = await Contact.countDocuments();
+    const newContacts = await Contact.countDocuments({ status: 'new' });
+    const readContacts = await Contact.countDocuments({ status: 'read' });
+    const repliedContacts = await Contact.countDocuments({ status: 'replied' });
+    
+    res.json({
+      success: true,
+      data: {
+        totalContacts,
+        newContacts,
+        readContacts,
+        repliedContacts
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
 // Update contact status
 exports.updateContactStatus = async (req, res) => {
   try {

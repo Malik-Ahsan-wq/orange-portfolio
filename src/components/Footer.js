@@ -1,7 +1,15 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { FaGithub, FaLinkedin, FaEnvelope, FaHeart } from 'react-icons/fa';
 
 const Footer = () => {
+  const location = useLocation();
+  
+  // Don't show footer on admin pages
+  if (location.pathname.startsWith('/admin')) {
+    return null;
+  }
+  
   return (
     <footer className="bg-dark-900 border-t border-primary-500/20 py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
