@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { HiMenu, HiX } from 'react-icons/hi';
+import LoginModal from './LoginModal';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -40,7 +42,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.name}
@@ -52,6 +54,12 @@ const Navbar = () => {
                 {item.name}
               </Link>
             ))}
+            <button
+              onClick={() => setShowLoginModal(true)}
+              className="bg-gradient-to-r from-primary-500 to-orange-500 text-white px-4 py-2 rounded-lg font-medium hover:from-primary-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl"
+            >
+              Admin Login
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -78,9 +86,23 @@ const Navbar = () => {
                 {item.name}
               </Link>
             ))}
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                setShowLoginModal(true);
+              }}
+              className="block mt-4 w-full bg-gradient-to-r from-primary-500 to-orange-500 text-white px-4 py-2 rounded-lg font-medium text-center"
+            >
+              Admin Login
+            </button>
           </div>
         )}
       </div>
+      
+      <LoginModal 
+        isOpen={showLoginModal} 
+        onClose={() => setShowLoginModal(false)} 
+      />
     </nav>
   );
 };
